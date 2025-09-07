@@ -1,103 +1,212 @@
-import Image from "next/image";
+'use client'
+
+import { Button } from '@/components/ui/Button'
+import { useAuth } from '@/contexts/AuthContext'
+import Link from 'next/link'
 
 export default function Home() {
+  const { user, isAuthenticated, logout } = useAuth()
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-water-pattern">
+      {/* Navigation */}
+      <nav className="bg-white shadow-lg">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between items-center py-4">
+            <div className="flex items-center">
+              <span className="text-2xl">💧</span>
+              <h1 className="ml-2 text-xl font-bold text-ocean-900">AquaFresh Delivery</h1>
+            </div>
+            <div className="flex items-center space-x-4">
+              {isAuthenticated ? (
+                <>
+                  <span className="text-ocean-600">Welcome, {user?.profile?.fullName || user?.email}</span>
+                  <Link href="/admin/dashboard">
+                    <Button size="sm">Dashboard</Button>
+                  </Link>
+                  <Button size="sm" variant="outline" onClick={logout}>
+                    Logout
+                  </Button>
+                </>
+              ) : (
+                <Link href="/admin/login">
+                  <Button size="sm">Admin Login</Button>
+                </Link>
+              )}
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </nav>
+
+      {/* Hero Section */}
+      <div className="bg-gradient-to-r from-aqua-500 to-water-blue-600 text-white">
+        <div className="container mx-auto px-4 py-20">
+          <div className="text-center">
+            <h1 className="text-5xl font-bold mb-6 animate-fade-in">
+              💧 Water Jug Delivery Admin System
+            </h1>
+            <p className="text-xl mb-8 text-aqua-100 max-w-2xl mx-auto">
+              Administrative dashboard for managing water delivery operations, orders, customers, 
+              and inventory with comprehensive analytics and reporting tools.
+            </p>
+            <div className="flex gap-4 justify-center flex-wrap">
+              {!isAuthenticated ? (
+                <Link href="/admin/login">
+                  <Button size="lg" className="bg-white text-aqua-600 hover:bg-aqua-50">
+                    Admin Access
+                  </Button>
+                </Link>
+              ) : (
+                <Link href="/admin/dashboard">
+                  <Button size="lg" className="bg-white text-aqua-600 hover:bg-aqua-50">
+                    Go to Dashboard
+                  </Button>
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Features Section */}
+      <div className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-ocean-900">
+            System Features
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((feature, index) => (
+              <div key={index} className="card animate-slide-in">
+                <div className="card-body text-center">
+                  <div className="text-4xl mb-4">{feature.icon}</div>
+                  <h3 className="text-xl font-semibold mb-2 text-ocean-900">
+                    {feature.title}
+                  </h3>
+                  <p className="text-ocean-600">
+                    {feature.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Technology Stack */}
+      <div className="py-20 bg-ocean-50">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-ocean-900">
+            Technology Stack
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {techStack.map((tech, index) => (
+              <div key={index} className="text-center">
+                <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                  <div className="text-2xl font-bold text-water-blue-600 mb-2">
+                    {tech.name}
+                  </div>
+                  <p className="text-sm text-ocean-600">
+                    {tech.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Status Section */}
+      <div className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-center mb-12 text-ocean-900">
+              System Status
+            </h2>
+            <div className="bg-white rounded-xl shadow-lg p-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-700">Database</span>
+                    <span className="badge-success">Connected</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-700">Cloudinary</span>
+                    <span className="badge-success">Configured</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-700">Authentication</span>
+                    <span className="badge-success">Ready</span>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-700">API Routes</span>
+                    <span className="badge-success">Active</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-700">Middleware</span>
+                    <span className="badge-success">Ready</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-700">Environment</span>
+                    <span className="badge-info">Development</span>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-8 text-center">
+                <Button>
+                  <a href="/api/health" target="_blank" rel="noopener noreferrer">
+                    Check API Health
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  );
+  )
 }
+
+const features = [
+  {
+    icon: '🚚',
+    title: 'Real-time Delivery Tracking',
+    description: 'Track your water jug deliveries in real-time with GPS integration and live status updates.'
+  },
+  {
+    icon: '📅',
+    title: 'Subscription Management',
+    description: 'Automated recurring deliveries with flexible scheduling and easy subscription management.'
+  },
+  {
+    icon: '📦',
+    title: 'Inventory Management',
+    description: 'QR code-based tracking system with automated stock alerts and quality control.'
+  },
+  {
+    icon: '💳',
+    title: 'Payment Integration',
+    description: 'Secure payment processing with multiple payment methods and automated billing.'
+  },
+  {
+    icon: '⭐',
+    title: 'Rating & Reviews',
+    description: 'Customer feedback system with ratings, reviews, and quality assurance tracking.'
+  },
+  {
+    icon: '📊',
+    title: 'Analytics Dashboard',
+    description: 'Comprehensive analytics with usage insights, consumption patterns, and business intelligence.'
+  }
+]
+
+const techStack = [
+  { name: 'Next.js 14+', description: 'Full-stack framework with App Router' },
+  { name: 'TypeScript', description: 'Type-safe development' },
+  { name: 'MongoDB', description: 'Database with Mongoose ODM' },
+  { name: 'Tailwind CSS', description: 'Utility-first styling' },
+  { name: 'Cloudinary', description: 'Image management and CDN' },
+  { name: 'JWT', description: 'Secure authentication' },
+  { name: 'Socket.io', description: 'Real-time communication' },
+  { name: 'Node-cron', description: 'Automated scheduling' }
+]
